@@ -3,13 +3,13 @@
 IMAGE ?= alpinetools:local
 DOCKERFILE ?= Dockerfile.cato
 CATO_BUNDLE ?= $(HOME)/.cato/ca-bundle.crt
-GO_BUILDER_IMAGE ?= dhi.io/golang:1-alpine3.24-dev@sha256:0fbbb101cb3c451453aa0d3e7a87c378c6bd784d8cfbfd4958f97dd3bd0197e6
+GO_BUILDER_IMAGE ?= dhi.io/golang:1-alpine3.24-dev@sha256:4704447ec7de0d76a2fab4bc8075a08cd93032a1ce20316399bbca74f1b1bce3
 FINAL_BASE_IMAGE ?= dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:e8ea5cd1031f302d73920e38c0c9ff4090368f5ddbbfae519de9ea24865464bd
-GO_VERSION ?= 1.26.11
+GO_VERSION ?= 1.27.4
 DSTP_VERSION ?= 0.4.23
 K9S_VERSION ?= v0.51.0
-KUBECTL_SRC_VERSION ?= v1.34.9
-YQ_VERSION ?= v4.54.1
+KUBECTL_SRC_VERSION ?= v1.36.7
+YQ_VERSION ?= v4.54.3
 ARCH ?= $(shell uname -m)
 PLATFORM ?= $(if $(filter arm64 aarch64,$(ARCH)),linux/arm64,linux/amd64)
 

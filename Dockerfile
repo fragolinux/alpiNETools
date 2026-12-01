@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.6
-ARG GO_BUILDER_IMAGE=dhi.io/golang:1-alpine3.24-dev@sha256:0fbbb101cb3c451453aa0d3e7a87c378c6bd784d8cfbfd4958f97dd3bd0197e6
+ARG GO_BUILDER_IMAGE=dhi.io/golang:1-alpine3.24-dev@sha256:4704447ec7de0d76a2fab4bc8075a08cd93032a1ce20316399bbca74f1b1bce3
 ARG FINAL_BASE_IMAGE=dhi.io/alpine-base:3.24-alpine3.24-dev@sha256:e8ea5cd1031f302d73920e38c0c9ff4090368f5ddbbfae519de9ea24865464bd
-ARG GO_VERSION=1.26.11
+ARG GO_VERSION=1.27.4
 
 ########################################
 # GO BUILDER STAGE (Cato CA for local builds)
@@ -10,10 +10,10 @@ FROM ${GO_BUILDER_IMAGE} AS gobuilder
 
 ARG GO_VERSION
 ARG DSTP_VERSION=0.4.23
-ARG DSTP_XNET_VERSION=v0.62.0
+ARG DSTP_XNET_VERSION=v0.63.0
 ARG K9S_VERSION=v0.51.0
-ARG KUBECTL_SRC_VERSION=v1.34.9
-ARG YQ_VERSION=v4.54.1
+ARG KUBECTL_SRC_VERSION=v1.36.7
+ARG YQ_VERSION=v4.54.3
 ARG TARGETARCH
 
 RUN apk add --no-cache --upgrade git ca-certificates tar && \
@@ -42,29 +42,37 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     git -c advice.detachedHead=false clone --depth 1 --branch ${K9S_VERSION} https://github.com/derailed/k9s.git /src/k9s && \
     cd /src/k9s && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -require=github.com/klauspost/compress@v1.18.7 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=github.com/klauspost/compress=github.com/klauspost/compress@v1.18.7 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -require=oras.land/oras-go/v2@v2.6.2 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=oras.land/oras-go/v2=oras.land/oras-go/v2@v2.6.2 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=github.com/aws/aws-sdk-go-v2/service/s3=github.com/aws/aws-sdk-go-v2/service/s3@v1.97.3 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=go.opentelemetry.io/otel=go.opentelemetry.io/otel@v1.45.0 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=go.opentelemetry.io/otel/sdk=go.opentelemetry.io/otel/sdk@v1.45.0 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -require=github.com/go-jose/go-jose/v4@v4.1.6 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=github.com/go-jose/go-jose/v4=github.com/go-jose/go-jose/v4@v4.1.6 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -require=github.com/go-git/go-git/v5@v5.19.2 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -require=github.com/aws/aws-sdk-go-v2/service/s3@v1.97.3 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -require=go.opentelemetry.io/otel@v1.45.0 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -require=go.opentelemetry.io/otel/sdk@v1.45.0 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -require=golang.org/x/crypto@v0.56.0 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -require=golang.org/x/mod@v0.40.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=github.com/klauspost/compress@v1.20.5 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=github.com/klauspost/compress=github.com/klauspost/compress@v1.20.5 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=oras.land/oras-go/v2@v2.7.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=oras.land/oras-go/v2=oras.land/oras-go/v2@v2.7.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=github.com/aws/aws-sdk-go-v2/service/s3=github.com/aws/aws-sdk-go-v2/service/s3@v1.117.1 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=go.opentelemetry.io/otel=go.opentelemetry.io/otel@v1.47.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=go.opentelemetry.io/otel/sdk=go.opentelemetry.io/otel/sdk@v1.47.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=go.opentelemetry.io/otel/trace@v1.47.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=go.opentelemetry.io/otel/trace=go.opentelemetry.io/otel/trace@v1.47.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=github.com/moby/sys/user@v0.5.1 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=github.com/moby/sys/user=github.com/moby/sys/user@v0.5.1 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=github.com/andybalholm/brotli@v1.3.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=github.com/andybalholm/brotli=github.com/andybalholm/brotli@v1.3.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=github.com/hashicorp/go-getter@v1.8.10 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=github.com/hashicorp/go-getter=github.com/hashicorp/go-getter@v1.8.10 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=github.com/go-jose/go-jose/v4@v4.1.9 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=github.com/go-jose/go-jose/v4=github.com/go-jose/go-jose/v4@v4.1.9 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=github.com/go-git/go-git/v5@v5.19.3 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=github.com/aws/aws-sdk-go-v2/service/s3@v1.117.1 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=go.opentelemetry.io/otel@v1.47.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=go.opentelemetry.io/otel/sdk@v1.47.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=golang.org/x/crypto@v0.59.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=golang.org/x/mod@v0.43.0 && \
     GOPROXY=https://proxy.golang.org,direct go mod edit -require=golang.org/x/net@${DSTP_XNET_VERSION} && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -require=golang.org/x/text@v0.41.0 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -require=google.golang.org/grpc@v1.83.2 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=golang.org/x/crypto=golang.org/x/crypto@v0.56.0 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=golang.org/x/mod=golang.org/x/mod@v0.40.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=golang.org/x/text@v0.44.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -require=google.golang.org/grpc@v1.85.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=golang.org/x/crypto=golang.org/x/crypto@v0.59.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=golang.org/x/mod=golang.org/x/mod@v0.43.0 && \
     GOPROXY=https://proxy.golang.org,direct go mod edit -replace=golang.org/x/net=golang.org/x/net@${DSTP_XNET_VERSION} && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=golang.org/x/text=golang.org/x/text@v0.41.0 && \
-    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=google.golang.org/grpc=google.golang.org/grpc@v1.83.2 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=golang.org/x/text=golang.org/x/text@v0.44.0 && \
+    GOPROXY=https://proxy.golang.org,direct go mod edit -replace=google.golang.org/grpc=google.golang.org/grpc@v1.85.0 && \
     go mod edit -replace=github.com/containerd/containerd=github.com/containerd/containerd@v1.7.36 && \
     go mod edit -replace=github.com/containerd/containerd/v2=github.com/containerd/containerd/v2@v2.2.10 && \
     GOPROXY=https://proxy.golang.org,direct go mod tidy && \
@@ -77,8 +85,10 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     cd /src/kubernetes && \
     GOWORK=off GOFLAGS=-mod=mod go mod edit -require=golang.org/x/net@${DSTP_XNET_VERSION} && \
     GOWORK=off GOFLAGS=-mod=mod go mod edit -replace=golang.org/x/net=golang.org/x/net@${DSTP_XNET_VERSION} && \
-    GOWORK=off GOFLAGS=-mod=mod go mod edit -require=golang.org/x/text@v0.41.0 && \
-    GOWORK=off GOFLAGS=-mod=mod go mod edit -replace=golang.org/x/text=golang.org/x/text@v0.41.0 && \
+    GOWORK=off GOFLAGS=-mod=mod go mod edit -require=golang.org/x/text@v0.44.0 && \
+    GOWORK=off GOFLAGS=-mod=mod go mod edit -replace=golang.org/x/text=golang.org/x/text@v0.44.0 && \
+    GOWORK=off GOFLAGS=-mod=mod go mod edit -require=go.opentelemetry.io/otel/trace@v1.47.0 && \
+    GOWORK=off GOFLAGS=-mod=mod go mod edit -replace=go.opentelemetry.io/otel/trace=go.opentelemetry.io/otel/trace@v1.47.0 && \
     GOWORK=off GOFLAGS=-mod=mod go mod tidy && \
     KUBE_GIT_MAJOR="$(echo "${KUBECTL_SRC_VERSION#v}" | cut -d. -f1)" && \
     KUBE_GIT_MINOR="$(echo "${KUBECTL_SRC_VERSION#v}" | cut -d. -f2)" && \
@@ -111,7 +121,7 @@ RUN printf '%s\n' \
     apk upgrade --available --no-cache && \
     apk add --no-cache --upgrade \
     brotli-libs \
-    expat=2.10.0-r0 \
+    expat=2.11.0-r0 \
     krb5-libs=1.22.3-r0 \
     libcrypto3 \
     libssl3 \
@@ -119,18 +129,18 @@ RUN printf '%s\n' \
     bind-tools \
     bind-libs \
     libpcap \
-    python3=3.14.10-r1 \
+    python3=3.14.10-r2 \
     sqlite-libs \
     jq \
     gzip \
     libcap \
     libssh2 \
-    libxml2 \
+    libxml2=2.13.9-r5 \
     nghttp2-libs \
     c-ares \
     curl=8.23.0-r0 \
     libcurl=8.23.0-r0 \
-    libexpat=2.10.0-r0 \
+    libexpat=2.11.0-r0 \
     zlib \
     && apk add --no-cache \
     bash \

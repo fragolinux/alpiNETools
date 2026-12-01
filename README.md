@@ -73,9 +73,9 @@ docker run --rm -it \
 ## Included tools
 
 ### Kubernetes tools
-- kubectl v1.34.9
+- kubectl v1.36.7
 - k9s v0.51.0
-- yq v4.53.3
+- yq v4.54.3
 
 ### Networking & diagnostics
 - iperf3
