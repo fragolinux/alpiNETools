@@ -142,8 +142,11 @@ RUN printf '%s\n' \
     brotli-libs \
     expat=2.11.0-r0 \
     krb5-libs=1.22.3-r0 \
-    libcrypto3 \
-    libssl3 \
+    busybox=1.37.0-r32 \
+    busybox-binsh=1.37.0-r32 \
+    ssl_client=1.37.0-r32 \
+    libcrypto3=3.5.10-r0 \
+    libssl3=3.5.10-r0 \
     musl \
     bind-tools \
     bind-libs \
@@ -171,12 +174,12 @@ RUN printf '%s\n' \
     iputils \
     socat \
     netcat-openbsd \
-    busybox-extras \
+    busybox-extras=1.37.0-r32 \
     jq \
     tar \
     gzip \
     bzip2 \
-    openssl \
+    openssl=3.5.10-r0 \
     file \
     nmap \
     nano \
