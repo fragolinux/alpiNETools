@@ -1,4 +1,4 @@
-== TRIVY (2026-12-01T09:43:31Z) ==
+== TRIVY (2026-12-09T09:17:34Z) ==
 
 Report Summary
 
@@ -20,10 +20,12 @@ Legend:
 - '0': Clean (no security findings detected)
 
 
-== DOCKER SCOUT (2026-12-01T09:43:31Z) ==
+== DOCKER SCOUT (2026-12-09T09:17:34Z) ==
 
               Name              │              Version              │  Type  │          Vulnerabilities           
 ────────────────────────────────┼───────────────────────────────────┼────────┼────────────────────────────────────
+ busybox                        │ 1.37.0-r32                        │ apk    │    0C     1H     0M     0L         
+ certifi                        │ 2026.6.17                         │ pypi   │    1C     0H     0M     0L         
  chrono                         │ 0.4.44                            │ cargo  │    0C     0H     0M     0L     1?  
  github.com/blakesmith/ar       │ 0.0.0-20190502131153-809d4375e1fb │ golang │    0C     1H     0M     0L     1?  
  github.com/docker/cli          │ 29.3.0+incompatible               │ golang │    0C     1H     0M     0L         
@@ -35,87 +37,48 @@ Legend:
  k8s.io/kubernetes              │ 1.36.7+dirty                      │ golang │    0C     0H     1M     1L         
  libxml2                        │ 2.13.9-r5                         │ apk    │    0C     0H     0M     1L         
  libz-sys                       │ 1.1.28                            │ cargo  │    0C     1H     0M     0L     1?  
- multidict                      │ 6.7.1                             │ pypi   │    0C     0H     1M     0L         
+ msgpack                        │ 1.1.2                             │ pypi   │    0C     3H     0M     0L         
  musl                           │ 1.2.6-r3                          │ apk    │    0C     1H     0M     0L         
  net-tools                      │ 2.10-r3                           │ apk    │    0C     0H     1M     0L         
- pip                            │ 26.1.2                            │ pypi   │    0C     0H     1M     0L         
- py3-pip                        │ 26.1.2-r1                         │ apk    │    1C     0H     0M     0L         
- py3-urllib3                    │ 2.7.0-r0                          │ apk    │    0C     2H     1M     0L         
  rustix                         │ 1.1.4                             │ cargo  │    0C     0H     0M     0L     1?  
- setuptools                     │ 82.0.1                            │ pypi   │    0C     0H     1M     1L         
- sqlite                         │ 3.53.4-r0                         │ apk    │    0C     1H     0M     0L         
+ serde_json                     │ 1.0.149                           │ cargo  │    0C     0H     0M     0L     3?  
+ setuptools                     │ 84.0.0                            │ pypi   │    0C     0H     0M     1L         
+ setuptools                     │ 70.3.0                            │ pypi   │    0C     1H     1M     1L         
+ sqlite                         │ 3.54.1-r0                         │ apk    │    0C     1H     0M     0L         
  tar                            │ 1.35-r5                           │ apk    │    0C     0H     3M     0L         
  url                            │ 2.5.8                             │ cargo  │    0C     0H     0M     0L     1?  
  urllib3                        │ 2.7.0                             │ pypi   │    0C     2H     1M     0L         
 
-== GRYPE (2026-12-01T09:43:46Z) ==
+== GRYPE (2026-12-09T09:17:51Z) ==
 NAME                         INSTALLED                           FIXED IN  TYPE        VULNERABILITY        SEVERITY    EPSS         RISK   
-sqlite-libs                  3.53.4-r0                                     apk         CVE-2026-119586      High        1.6% (75th)  1.2    
-nmap                         7.99-r0                                       apk         CVE-2026-58058       Medium      1.5% (73rd)  0.9    
-python3                      3.14.10-r2                                    apk         CVE-2026-107784      Medium      1.2% (68th)  0.7    
-libcrypto3                   3.5.9-r2                                      apk         CVE-2026-107494      High        0.8% (52nd)  0.6    
-libssl3                      3.5.9-r2                                      apk         CVE-2026-107494      High        0.8% (52nd)  0.6    
-openssl                      3.5.9-r2                                      apk         CVE-2026-107494      High        0.8% (52nd)  0.6    
-libcrypto3                   3.5.9-r2                                      apk         CVE-2026-124709      High        0.8% (52nd)  0.6    
-libssl3                      3.5.9-r2                                      apk         CVE-2026-124709      High        0.8% (52nd)  0.6    
-openssl                      3.5.9-r2                                      apk         CVE-2026-124709      High        0.8% (52nd)  0.6    
-libssh2                      1.11.1-r4                                     apk         CVE-2026-59843       Medium      0.7% (50th)  0.4    
-libssh2                      1.11.1-r4                                     apk         CVE-2026-59844       Medium      0.7% (50th)  0.4    
-python3                      3.14.10-r2                                    apk         CVE-2026-119170      High        0.5% (37th)  0.4    
-hurl                         8.0.1                                         rust-crate  GHSA-7w2g-9mf9-324m  Medium      0.7% (46th)  0.4    
-libcrypto3                   3.5.9-r2                                      apk         CVE-2026-121482      High        0.5% (35th)  0.4    
-libcrypto3                   3.5.9-r2                                      apk         CVE-2026-84786       High        0.5% (35th)  0.4    
-libssl3                      3.5.9-r2                                      apk         CVE-2026-121482      High        0.5% (35th)  0.4    
-libssl3                      3.5.9-r2                                      apk         CVE-2026-84786       High        0.5% (35th)  0.4    
-openssl                      3.5.9-r2                                      apk         CVE-2026-121482      High        0.5% (35th)  0.4    
-openssl                      3.5.9-r2                                      apk         CVE-2026-84786       High        0.5% (35th)  0.4    
-urllib3                      2.7.0                               2.8.0     python      GHSA-vxq7-64xx-v4gw  High        0.4% (30th)  0.4    
-python3                      3.14.10-r2                                    apk         CVE-2025-15367       Medium      0.6% (45th)  0.3    
-urllib3                      2.7.0                               2.8.0     python      GHSA-gh4c-6fx4-qh6g  Medium      0.5% (36th)  0.3    
-busybox                      1.37.0-r31                                    apk         CVE-2025-60876       Medium      0.5% (34th)  0.3    
-busybox-binsh                1.37.0-r31                                    apk         CVE-2025-60876       Medium      0.5% (34th)  0.3    
-busybox-extras               1.37.0-r31                                    apk         CVE-2025-60876       Medium      0.5% (34th)  0.3    
-ssl_client                   1.37.0-r31                                    apk         CVE-2025-60876       Medium      0.5% (34th)  0.3    
-multidict                    6.7.1                               6.9.1     python      GHSA-54p9-h82j-f925  Medium      0.5% (36th)  0.3    
-sqlite-libs                  3.53.4-r0                                     apk         CVE-2026-119591      Medium      0.4% (28th)  0.2    
-py3-pip                      26.1.2-r1                                     apk         CVE-2026-13346       Medium      0.4% (28th)  0.2    
-libssh2                      1.11.1-r4                                     apk         CVE-2026-59850       High        0.3% (20th)  0.2    
-setuptools                   82.0.1                              83.0.0    python      GHSA-h35f-9h28-mq5c  Medium      0.4% (26th)  0.2    
-pip                          26.1.2                              26.2.0    python      GHSA-qwm4-qh6w-59xr  Medium      0.4% (28th)  0.2    
-sqlite-libs                  3.53.4-r0                                     apk         CVE-2026-119379      High        0.3% (13th)  0.2    
-urllib3                      2.7.0                               2.8.0     python      GHSA-8988-9cw3-xx77  High        0.3% (13th)  0.2    
-sqlite-libs                  3.53.4-r0                                     apk         CVE-2026-119375      Medium      0.3% (20th)  0.2    
-sqlite-libs                  3.53.4-r0                                     apk         CVE-2026-119376      Medium      0.3% (20th)  0.2    
-sqlite-libs                  3.53.4-r0                                     apk         CVE-2026-119374      High        0.2% (8th)   0.2    
-sqlite-libs                  3.53.4-r0                                     apk         CVE-2026-119378      Medium      0.3% (17th)  0.2    
-libssh2                      1.11.1-r4                                     apk         CVE-2026-59848       Medium      0.3% (20th)  0.2    
-libcrypto3                   3.5.9-r2                                      apk         CVE-2026-95690       Medium      0.3% (17th)  0.2    
-libssl3                      3.5.9-r2                                      apk         CVE-2026-95690       Medium      0.3% (17th)  0.2    
-openssl                      3.5.9-r2                                      apk         CVE-2026-95690       Medium      0.3% (17th)  0.2    
-sqlite-libs                  3.53.4-r0                                     apk         CVE-2026-119373      High        0.2% (6th)   0.2    
-python3                      3.14.10-r2                                    apk         CVE-2026-124249      Medium      0.3% (13th)  0.2    
-tar                          1.35-r5                                       apk         CVE-2026-5704        Medium      0.3% (17th)  0.2    
-sqlite-libs                  3.53.4-r0                                     apk         CVE-2026-119371      Medium      0.3% (13th)  0.2    
-python3                      3.14.10-r2                                    apk         CVE-2026-16052       Low         0.5% (38th)  0.1    
-libcrypto3                   3.5.9-r2                                      apk         CVE-2026-35190       Medium      0.3% (11th)  0.1    
-libssl3                      3.5.9-r2                                      apk         CVE-2026-35190       Medium      0.3% (11th)  0.1    
-openssl                      3.5.9-r2                                      apk         CVE-2026-35190       Medium      0.3% (11th)  0.1    
-python3                      3.14.10-r2                                    apk         CVE-2026-116566      Medium      0.3% (10th)  0.1    
-python3                      3.14.10-r2                                    apk         CVE-2026-115559      Medium      0.2% (5th)   0.1    
-libcrypto3                   3.5.9-r2                                      apk         CVE-2026-107493      High        0.1% (2nd)   0.1    
-libssl3                      3.5.9-r2                                      apk         CVE-2026-107493      High        0.1% (2nd)   0.1    
-openssl                      3.5.9-r2                                      apk         CVE-2026-107493      High        0.1% (2nd)   0.1    
-k8s.io/kubernetes            v1.36.7+dirty                                 go-module   GO-2025-3547         Low         0.4% (22nd)  0.1    
-sqlite-libs                  3.53.4-r0                                     apk         CVE-2026-119372      Medium      0.2% (4th)   0.1    
-python3                      3.14.10-r2                                    apk         CVE-2026-103995      Low         0.4% (24th)  < 0.1  
-tar                          1.35-r5                                       apk         CVE-2026-18508       Medium      0.2% (4th)   < 0.1  
-python3                      3.14.10-r2                                    apk         CVE-2026-115791      Medium      0.2% (2nd)   < 0.1  
+sqlite-libs                  3.54.1-r0                                     apk         CVE-2026-119586      High        1.6% (76th)  1.2    
+nmap                         7.99-r0                                       apk         CVE-2026-58058       Medium      1.4% (72nd)  0.8    
+python3                      3.14.11-r0                                    apk         CVE-2026-107784      Medium      1.2% (69th)  0.7    
+libssh2                      1.11.1-r4                                     apk         CVE-2026-59843       Medium      0.7% (56th)  0.4    
+libssh2                      1.11.1-r4                                     apk         CVE-2026-59844       Medium      0.6% (48th)  0.3    
+hurl                         8.0.1                                         rust-crate  GHSA-7w2g-9mf9-324m  Medium      0.5% (42nd)  0.3    
+tar                          1.35-r5                                       apk         CVE-2026-5704        Medium      0.5% (46th)  0.3    
+libssh2                      1.11.1-r4                                     apk         CVE-2026-59850       High        0.3% (30th)  0.2    
+python3                      3.14.11-r0                                    apk         CVE-2025-15367       Medium      0.4% (33rd)  0.2    
+busybox                      1.37.0-r32                                    apk         CVE-2025-60876       Medium      0.3% (25th)  0.2    
+busybox-binsh                1.37.0-r32                                    apk         CVE-2025-60876       Medium      0.3% (25th)  0.2    
+busybox-extras               1.37.0-r32                                    apk         CVE-2025-60876       Medium      0.3% (25th)  0.2    
+ssl_client                   1.37.0-r32                                    apk         CVE-2025-60876       Medium      0.3% (25th)  0.2    
+libssh2                      1.11.1-r4                                     apk         CVE-2026-59848       Medium      0.3% (29th)  0.2    
+python3                      3.14.11-r0                                    apk         CVE-2026-124249      Medium      0.3% (19th)  0.1    
+python3                      3.14.11-r0                                    apk         CVE-2026-116566      Medium      0.3% (18th)  0.1    
+python3                      3.14.11-r0                                    apk         CVE-2026-115559      Medium      0.2% (10th)  0.1    
+python3                      3.14.11-r0                                    apk         CVE-2026-16052       Low         0.4% (33rd)  < 0.1  
+k8s.io/kubernetes            v1.36.7+dirty                                 go-module   GO-2025-3547         Low         0.3% (26th)  < 0.1  
+python3                      3.14.11-r0                                    apk         CVE-2026-103995      Low         0.4% (35th)  < 0.1  
+tar                          1.35-r5                                       apk         CVE-2026-18508       Medium      0.2% (7th)   < 0.1  
+python3                      3.14.11-r0                                    apk         CVE-2026-115791      Medium      0.2% (5th)   < 0.1  
 libssh2                      1.11.1-r4                                     apk         CVE-2026-59845       Medium      0.1% (1st)   < 0.1  
-tar                          1.35-r5                                       apk         CVE-2026-18477       Medium      0.1% (0th)   < 0.1  
-sqlite-libs                  3.53.4-r0                                     apk         CVE-2026-119377      Low         0.2% (3rd)   < 0.1  
-libssh2                      1.11.1-r4                                     apk         CVE-2026-59846       Low         0.1% (0th)   < 0.1  
-python3                      3.14.10-r2                                    apk         CVE-2026-19552       Negligible  0.3% (14th)  < 0.1  
-setuptools                   82.0.1                              84.1.0    python      GHSA-xmj3-9gf7-h52w  Low         N/A          N/A    
+tar                          1.35-r5                                       apk         CVE-2026-18477       Medium      0.1% (1st)   < 0.1  
+libssh2                      1.11.1-r4                                     apk         CVE-2026-59846       Low         0.1% (1st)   < 0.1  
+python3                      3.14.11-r0                                    apk         CVE-2026-19552       Negligible  0.3% (23rd)  < 0.1  
+github.com/blakesmith/ar     v0.0.0-20190502131153-809d4375e1fb            go-module   GHSA-8r27-mm5g-38ww  High        N/A          N/A    
+setuptools                   84.0.0                              84.1.0    python      GHSA-xmj3-9gf7-h52w  Low         N/A          N/A    
 github.com/blakesmith/ar     v0.0.0-20190502131153-809d4375e1fb            go-module   GO-2026-6905         Unknown     N/A          N/A    
 golang.org/x/crypto/openpgp  v0.1.0-deprecated                             go-module   GO-2026-5932         Unknown     N/A          N/A
 
